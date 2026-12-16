@@ -56,7 +56,7 @@ export const redirects = {
   '/choirs': '/parish-life#music',
   '/my-st-georges': '/parish-life#members',
   '/concerts': '/calendar#concerts',
-  '/benefitconcert': '/calendar#benefit',
+  '/benefitconcert': '/calendar#concerts',
   '/weddings/music': '/weddings/details#music',
   '/weddings/flowers': '/weddings/details#flowers',
   '/weddings/photography': '/weddings/details#photography',
@@ -137,9 +137,7 @@ pages['/care'] = {
 }
 pages['/calendar'].html += entry('concerts','Concerts',
   `<p>Interested in performing here? Tell us about your ensemble and possible dates.</p>
-  ${link('/event-space/sanctuary#concerts','Host a concert')}
-  <h3 id="benefit">October 25, 2026 · Benefit concert</h3><p>Our sanctuary concert and refreshments downstairs supported the parish feeding ministry.</p>
-  ${row(link('/parish-life#breakfast','Help with breakfast'),link('/give','Make a gift'))}`)
+  ${row(link('/event-space/sanctuary#concerts','Host a concert'))}`)
 pages['/episcopal'].html = pages['/episcopal'].html.replace(/<section id="join">[\s\S]*$/, '') +
   entry('joining','Becoming a member',
     `<div id="join"><p>${original['/becoming-a-member'].desc}</p>

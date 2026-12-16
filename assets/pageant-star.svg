@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="#ffc746" stroke="#003f37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>The Christmas star</title>
+  <g transform="rotate(-10 68 62)">
+    <path d="M68 8 77 46 98 31 86 53 121 60 86 68 98 89 76 77 67 130 59 77 37 90 50 68 14 60 50 52 37 30 60 45Z"/>
+    <path d="M68 27 72 55 94 60 72 64 67 97 63 64 43 60 63 56Z" fill="#fff7d4" stroke="none"/>
+  </g>
+  <path d="M15 30 27 38M34 10l5 12m45-5 4-11m26 21 11-6M20 95l10-7m12 21-4 10" fill="none" stroke="#a33f20" stroke-width="4.5"/>
+</svg>

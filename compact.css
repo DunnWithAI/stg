@@ -42,3 +42,8 @@
 .prose section[id^="place-"] h2 {font-size:clamp(30px,3vw,44px); margin-bottom:12px}
 .prose section[id^="place-"] .links {margin-top:14px}
 .prose section[id^="place-"] .kicker {margin-bottom:8px}
+
+@media (max-width: 760px) {
+  .entry#concerts {row-gap: var(--space-lg)}
+  #concerts h2 {margin-bottom: 0}
+}

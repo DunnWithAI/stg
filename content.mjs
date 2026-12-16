@@ -600,6 +600,9 @@ page(
       `<p>Children can help choose supplies from our <a href="https://a.co/9WuUFd2">Morning Call wish list</a>.</p><h3 id="teens">Can teens volunteer?</h3><p>Tell us your teen’s age, when they’re free and whether an adult can come along. Ask which roles are open, who supervises and how long a shift lasts before making plans.</p>${mail('Ask about family volunteering', 'Family and teen volunteering')}`,
     ),
 )
+// The December 10, 2026 Dragon Dispatch lists both services in New Orleans time.
+export const pageantStart = '2026-12-24T16:00:00-06:00'
+export const vigilStart = '2026-12-24T23:30:00-06:00'
 page(
   'upcoming-events',
   'Parish Calendar | St. George’s New Orleans',
@@ -609,11 +612,24 @@ page(
   'Service times, concerts and parish gatherings are listed in New Orleans time.',
   row(visit, link(calendar, 'Open Google Calendar'), link('/event-space', 'Host a gathering')),
   `<section id="next" class="entry"><h2>Sunday at St. George’s</h2><div>${sunday}<div id="special-events" hidden></div></div></section><section id="agenda"><h2>Upcoming events</h2><p>If the calendar doesn’t load, ${link('/welcome#sunday', 'see Sunday worship and children’s options')}.</p><iframe class="agenda" title="St. George’s public calendar in Central time" src="${calendar}" height="600" loading="lazy"></iframe></section>` +
-    entry(
-      'christmas',
-      'Advent and Christmas',
-      `<p>We’ll share Christmas Eve service times here once confirmed. Children are always welcome in the pew with you, even when the nursery is closed.</p>${row(link('/faith-at-home/seasons', 'Advent and Christmas at home'), link('/welcome#arrival', 'Parking and directions'))}`,
-    ),
+    `<section class="entry" id="christmas">
+      <div>
+        <h2 class="seasonal">Christmas Eve</h2>
+        <p class="seasonal">Thursday, December 24, 2026</p>
+        <h2 class="regular">Advent and Christmas</h2>
+      </div>
+      <div>
+        <div class="seasonal">
+          <h3><time datetime="${pageantStart}">4 pm</time> Mass &amp; Children’s Christmas Pageant</h3>
+          <p>There’s always room for one more sheep! Your child can join the pageant even if it’s your first visit. Come as you are. We have costumes and parts for all ages, and there’s no rehearsal.</p>
+          <p>Kids can also sit with you in a pew or play with toys in the pray-ground near the altar.</p>
+          <p>You can <a href="mailto:${lauren}?subject=Christmas%20pageant">email Lauren</a> to help us plan for costumes, or decide when you arrive.</p>
+          <h3><time datetime="${vigilStart}">11:30 pm</time> Christmas Vigil</h3>
+        </div>
+        <p class="regular">Children are welcome at every service. They can sit with you in a pew or play in our pray-ground near the altar.</p>
+        ${row(link('/welcome#arrival', 'Parking and directions'), link('/faith-at-home/seasons#advent', 'Christmas at home'))}
+      </div>
+    </section>`,
 )
 const staffPortraits = [
   ['ron', 560, 725, 'The Rev. Ron Clingenpeel', 'Interim Rector'],
@@ -757,19 +773,7 @@ const simple = [
     'Music for the neighborhood',
     'Past concerts have supported the parish feeding ministry. For a performance inquiry, tell us about your ensemble and preferred dates.',
     events,
-    link('/benefitconcert', 'Past benefit concert'),
     link('/event-space/sanctuary#concerts', 'Host a concert'),
-  ],
-  [
-    'benefitconcert',
-    'Benefit concert',
-    'Parish archive',
-    'porch',
-    'Our October 25, 2026 concert program brought music and the work of our feeding ministry together.',
-    'About the event',
-    'The program paired a sanctuary concert with refreshments in the undercroft. To support the ministry today, join the kitchen volunteers or make a gift.',
-    link('/outreach-ministries', 'Dragon Café'),
-    link('/concerts', 'Concerts'),
   ],
   [
     'give',

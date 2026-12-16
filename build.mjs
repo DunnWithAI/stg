@@ -1,7 +1,7 @@
 import { delivery, immutable, pageCache } from './delivery.mjs'
 import { sunday } from './visit.mjs'
 import { menu, pages, redirectTree, relink } from './compact.mjs'
-import { btn, link, photo, arrow, phone, email, maps, live } from './content.mjs'
+import { btn, link, photo, arrow, phone, email, maps, live, pageantStart, vigilStart } from './content.mjs'
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { resolve, dirname, extname } from 'node:path'
@@ -50,7 +50,25 @@ const slideList = [
 const historic = `<section class="hero"><div class="slides">${slideList.map(([id, name], i) => `<div class="slide${i === 0 ? ' active' : ''}" data-name="${name}" aria-hidden="${i !== 0}">${photo(id, i === 0)}</div>`).join('')}</div><div class="wrap hero-in"><p class="loc">Uptown New Orleans</p><h1>Faith for the<br>whole family.</h1><p class="sub">Welcome to St. George’s, an Episcopal church on St. Charles Avenue where children are part of worship from the very start.</p>${action}</div>
 <div class="controls" hidden><span aria-live="polite">St. Charles Avenue</span><button aria-label="Previous photograph">${arrow}</button><button aria-label="Next photograph">${arrow}</button></div></section>`
 const rays = `<svg class="rays" aria-hidden="true" viewBox="0 0 100 85" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"><path d="m10 54 25 10M25 15l28 32M70 7l-1 29"/></svg>`
-const bright = `<section class="bright-in wrap"><div><p class="loc">Uptown New Orleans</p><h1>Bring the kids.<br><span>Wiggles and all.</span></h1><p class="sub">Come to St. George’s on Sunday at 8:00 or 10:30&nbsp;am. At 10:30, kids can sit with you, play near the altar or join Sunday school.</p>${action}</div><div class="arch">${photo('choristers', true)}${rays}${glyph('heart')}</div></section>`
+const bright = `<section class="bright-in wrap">
+  <div>
+    <p class="loc seasonal"><time datetime="${pageantStart}">Thursday, December 24 at 4 pm</time></p>
+    <p class="loc regular">Uptown New Orleans</p>
+    <h1><span class="seasonal">Christmas Eve.</span><span class="regular">Bring the kids.</span><br><span>Wiggles and all.</span></h1>
+    <div class="seasonal">
+      <div class="sub">
+        <p>All children and families are welcome at our Christmas Eve service. Come as you are for our annual Children’s Christmas Pageant. We have plenty of costumes and parts for all ages. <strong>No rehearsal needed!</strong></p>
+        <p>Kids can also sit with you in a pew or play with toys in our <span>pray-ground</span> near the altar.</p>
+      </div>
+      <div class="links">${btn('/calendar#christmas', 'Service details')}${link('/visit#arrival', 'Map &amp; parking')}</div>
+    </div>
+    <div class="regular">
+      <p class="sub">Come to St. George’s on Sunday at 8:00 or 10:30&nbsp;am. At 10:30, kids can sit with you, play near the altar or join Sunday school.</p>
+      ${action}
+    </div>
+  </div>
+  <div class="arch">${photo('choristers', true)}${rays}${glyph('heart')}</div>
+</section>`
 const quiet = `<section class="quiet-in"><div class="quietpic">${photo('sanctuary', true)}</div><div><p class="loc">New Orleans, Louisiana</p><h1>Welcome to<br>St. George’s</h1><p class="sub">An Episcopal parish on St. Charles Avenue. Join us for prayer, music and Holy Communion. Children are welcome at every service.</p>${action}</div></section>`
 const home = (mode) => `${[historic, bright, quiet][mode]}${service}
 <section class="wrap pairblock first" id="first-visit" tabindex="-1">
@@ -105,11 +123,15 @@ function render(path, files) {
         ? home(mode)
         : p.body ?? `<div class="pageintro${path === '/weddings' ? ' wedding-intro' : ''}"><div class="wrap"><div><p class="loc">${p.group}</p><h1>${p.h}</h1><p class="sub">${p.desc}</p>${p.actions}</div>${photo(p.pic, true)}</div></div><div class="wrap prose">${p.html}</div>`
   const { main, head, scripts } = files.prepare(body, path)
+  // Set the no-script default at build time. Recheck before paint on cached pages.
+  const until = path === '/' ? pageantStart : path === '/calendar' ? vigilStart : null
+  const seasonClass = until && Date.now() < Date.parse(until) ? ' class="christmas"' : ''
+  const season = until ? `<script>document.documentElement.classList.toggle('christmas', Date.now() < Date.parse('${until}'))</script>` : ''
   const analytics = privatePage || review ? '' : `<script src="${files.asset('analytics.js')}" defer></script>`
-  return `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
+  return `<!doctype html><html lang="en"${seasonClass}><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <meta name="description" content="${p?.desc || desc}">${privatePage ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${p?.desc || desc}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${host}${files.asset('assets/' + (p?.pic || 'choristers') + '.webp')}">
-${head}
+${season}${head}
 <noscript><style>#toggle,.mapgrid,#nearby .bar,#timing aside,.bar#choices{display:none}
 @media(max-width:990px){.mast,.historic .mast{position:static;color:var(--ink)}.headerin,.quiet .headerin{display:block;padding:16px 0}#nav{display:block;position:static;padding:8px 0;overflow:visible;max-height:none;box-shadow:none}}</style></noscript>${scripts}${analytics}${main.includes('data-sunday') ? `<script type="application/json" id="sunday-data">${sundayData}</script>` : ''}<script type="application/ld+json">${JSON.stringify({ ...schema, image: host + files.asset('assets/tower.webp') })}</script></head>
 <body id="top" class="${['historic', 'bright', 'quiet'][mode] || 'inner bright'}">${opt ? '' : mast}<main id="main">${main}${path === '/weddings' || path === '/weddings/guide' ? ' <p class="wrap caption photo-credits">Photography · <a href="/weddings/second-line#photo-credit">Derek Bridges</a> and <a href="/weddings/streetcar-rental#photo-credit">Infrogmation of New Orleans</a></p>' : ''}</main>${opt ? '' : footer}</body></html>`

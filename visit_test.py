@@ -27,7 +27,7 @@ with sync_playwright() as pw:
             route.abort()
         p.route('**/api/requests',unexpected)
         go('/')
-        p.click('a.btn[href="#first-visit"]')
+        p.click('.service a[href="#first-visit"]')
         if base.startswith('https:'):p.wait_for_function("""()=>document.querySelector('.sunday-source').innerText.startsWith('Parish calendar')""")
         print(width,p.inner_text('[data-week]'),p.inner_text('[data-times]')[:134],flush=True)
         if "DECEMBER 20" in p.inner_text('[data-week]'):
@@ -68,6 +68,33 @@ with sync_playwright() as pw:
         go('/')
         p.wait_for_function("()=>document.querySelector('.sunday-source').innerText.startsWith('Parish calendar')")
         assert len(attempts)==2
+
+        # The homepage returns to Sunday at 4 pm Central. The later vigil stays on the calendar.
+        p.route('https://calendar.google.com/**', lambda route:route.fulfill(body=''))
+        p.clock.set_fixed_time('2026-12-24T21:59:00Z')
+        go('/')
+        assert 'Christmas Eve' in p.inner_text('h1')
+        assert 'December 24 at 4 pm' in p.inner_text('.bright-in time')
+        assert p.is_visible('.bright-in a[href="/visit#arrival"]')
+        p.click('a[href="/calendar#christmas"]')
+        p.wait_for_url(base+'/calendar#christmas')
+        assert '4 pm' in p.inner_text('#christmas') and '11:30 pm' in p.inner_text('#christmas')
+        assert p.locator('#concerts a').count()==1
+        p.click('#concerts a')
+        p.wait_for_url(base+'/event-space/sanctuary#concerts')
+        assert p.is_visible('#concerts [data-occasion]')
+
+        p.clock.set_fixed_time('2026-12-24T22:00:00Z')
+        go('/')
+        assert 'Bring the kids' in p.inner_text('h1') and 'Christmas Eve' not in p.inner_text('h1')
+        p.click('a.btn[href="#first-visit"]')
+        assert p.url.endswith('/#first-visit')
+        go('/calendar')
+        assert '11:30 pm' in p.inner_text('#christmas')
+        p.clock.set_fixed_time('2026-12-25T05:30:00Z')
+        go('/calendar')
+        assert '11:30 pm' not in p.inner_text('#christmas')
+        assert p.is_visible('#christmas a[href="/visit#arrival"]')
         assert not errors,errors
         p.close()
     b.close()

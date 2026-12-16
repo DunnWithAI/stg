@@ -10,8 +10,8 @@ const rooms = [
     setup:
       'For performances, seating depends on the space your musicians and instruments need. Include a stage layout if you have one.',
     example:
-      'At our benefit concert, guests listened upstairs and had refreshments in the parish hall downstairs. You can request both rooms.',
-    related: ['/benefitconcert', 'Our benefit concert'],
+      'Planning a reception after the concert? You can request the sanctuary for music and the parish hall downstairs for refreshments.',
+    related: ['/event-space/parish-hall', 'Explore the parish hall'],
     ideas: [
       [
         'concerts',
