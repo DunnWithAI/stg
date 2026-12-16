@@ -48,6 +48,9 @@ const pics = {
   gate: 'An open gate on the parish grounds',
   altar: 'A priest facing the altar',
   sanctuary: 'The golden altar and stained glass windows of St. George’s',
+  'pageant-manger': 'A baby wrapped in white blankets in the Christmas pageant manger',
+  'pageant-king': 'A child ready for the pageant in a gold crown and purple robe',
+  'pageant-angels': 'Children wearing halos and white wings in the Christmas Eve pageant',
   archive: 'A historic photograph of the church on St. Charles Avenue',
   george: 'The window telling the story of St. George',
   plans: 'An architectural drawing of the church façade',
@@ -622,17 +625,27 @@ pages['/christmas-eve'] = {
       <p>4600 St. Charles Avenue, New Orleans, LA 70115</p>
       ${row(btn(maps, 'Get directions'), `<a class="textlink seasonal" href="/christmas-eve.ics" download="christmas-eve.ics">Add to calendar${arrow}</a>`)}
     </div>
-    ${photo('sanctuary', true)}
+    <div class="pageant-portraits">
+      ${photo('pageant-manger', true)}
+      ${photo('pageant-king', true)}
+    </div>
   </div></div>
   <div class="wrap prose">
-    ${entry('pageant', 'A part for every age',
-      `<h3>Can we join if we’re just visiting?</h3>
-      <p>Yes! Even if this is your first time at St. George’s, your child can help tell the story of Jesus’ birth. Come as you are. We have plenty of costumes and roles for children of all ages.</p>
-      <p>Kids can decide when they arrive. If you already know they’d like to join in, you can <a href="mailto:${lauren}?subject=Christmas%20pageant">email Lauren</a> to help us plan for costumes.</p>
-      <h3>What if my child would rather watch?</h3>
-      <p>There’s room in the pew with you. If your little one needs to move, our pray-ground near the altar has toys and books. You can stay together and still see the pageant.</p>
-      <h3>What if my toddler makes noise?</h3>
-      <p>We’re glad they’re here. A giggle, a question or a good cry is welcome in church.</p>`)}
+    <section class="entry" id="pageant">
+      <div>
+        <h2>A part for every age</h2>
+        ${photo('pageant-angels')}
+      </div>
+      <div>
+        <h3>Can we join if we’re just visiting?</h3>
+        <p>Yes! Even if this is your first time at St. George’s, your child can help tell the story of Jesus’ birth. Come as you are. We have plenty of costumes and roles for children of all ages.</p>
+        <p>Kids can decide when they arrive. If you already know they’d like to join in, you can <a href="mailto:${lauren}?subject=Christmas%20pageant">email Lauren</a> to help us plan for costumes.</p>
+        <h3>What if my child would rather watch?</h3>
+        <p>There’s room in the pew with you. If your little one needs to move, our pray-ground near the altar has toys and books. You can stay together and still see the pageant.</p>
+        <h3>What if my toddler makes noise?</h3>
+        <p>We’re glad they’re here. A giggle, a question or a good cry is welcome in church.</p>
+      </div>
+    </section>
     <section class="grid feature christmas-arrival" id="directions">
       ${photo('arrival')}
       <div>

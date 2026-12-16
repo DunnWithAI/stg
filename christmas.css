@@ -50,19 +50,42 @@ html:not(.christmas) .seasonal,
 .christmas-intro .links {
   margin-top: var(--space-lg);
 }
+.pageant-portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pageant-portraits img {
+  height: auto;
+  aspect-ratio: 3 / 5;
+}
+#pageant img {
+  max-width: 440px;
+  height: auto;
+  border-radius: 4px;
+}
 #christmas h2 {
   margin-bottom: var(--space-sm);
 }
 #christmas time {
   white-space: nowrap;
 }
+@media (min-width: 761px) and (max-width: 990px) {
+  .pageant-portraits {grid-template-columns: 1fr}
+  .pageant-portraits img {
+    height: 224px;
+    object-position: 50% 10%;
+  }
+}
 @media (max-width: 800px) {
   .christmas-banner .extra {display: none}
 }
 @media (max-width: 760px) {
-  #christmas {row-gap: var(--space-lg)}
+  #christmas, #pageant {row-gap: var(--space-lg)}
   .christmas-arrival img {height: auto}
   .christmas-intro .links {gap: var(--space-md)}
+  .christmas-intro .pageant-portraits {padding-bottom: var(--space-xl)}
+  .inner.bright .pageant-portraits img {aspect-ratio: 3 / 4; border-radius: 4px}
 }
 @media (max-width: 540px) {
   .christmas-banner {font-size: 14px; padding-block: 8px}

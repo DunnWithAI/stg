@@ -82,6 +82,13 @@ with sync_playwright() as pw:
         assert 'December 24, 2026 at 4 pm' in p.inner_text('.christmas-intro')
         assert 'No rehearsal' in p.inner_text('.christmas-intro')
         assert all(word in p.inner_text('#pageant') for word in ['costumes', 'pew', 'pray-ground', 'toys'])
+        photos = p.locator('.pageant-portraits img, #pageant img')
+        assert photos.count() == 3
+        photos.last.scroll_into_view_if_needed()
+        photos.evaluate_all('images => Promise.all(images.map(img => img.decode()))')
+        if width == 390:
+            angels = photos.last.bounding_box()
+            assert p.locator('#pageant h3').first.bounding_box()['y'] >= angels['y'] + angels['height'] + 16
         assert '4600+St+Charles' in p.get_attribute('.christmas-intro .btn', 'href')
         with p.expect_download() as download:
             p.click('a[download]')

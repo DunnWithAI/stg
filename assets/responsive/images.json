@@ -225,6 +225,32 @@
       960
     ]
   },
+  "pageant-angels.webp": {
+    "width": 440,
+    "height": 154,
+    "digest": "e14ca91c689020bcababa25e421916f767cb51993a5e7cc974123aa7417d9d53",
+    "widths": [
+      360
+    ]
+  },
+  "pageant-king.webp": {
+    "width": 768,
+    "height": 1024,
+    "digest": "a64fc3c2fc29f4ba4df429d725f09645d06e7d544d1471558f2d6ecf205e8061",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "pageant-manger.webp": {
+    "width": 768,
+    "height": 1024,
+    "digest": "1beadc43444cd5f20b5e1fb466f6fdfabe76e54c25590c8f2843bc2952e5b47c",
+    "widths": [
+      360,
+      640
+    ]
+  },
   "pipes.webp": {
     "width": 860,
     "height": 1208,
