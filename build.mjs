@@ -88,7 +88,7 @@ const schema = {
     addressCountry: 'US',
   },
 }
-const pageantName = 'Christmas Eve Service and Children’s Christmas Pageant'
+const pageantName = 'Christmas Eve Mass and Children’s Christmas Pageant'
 function pageantSchema(url, image) {
   return JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Event', name: pageantName,

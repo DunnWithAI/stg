@@ -50,7 +50,7 @@ const pics = {
   sanctuary: 'The golden altar and stained glass windows of St. George’s',
   'pageant-manger': 'A baby wrapped in white blankets in the Christmas pageant manger',
   'pageant-king': 'A child ready for the pageant in a gold crown and purple robe',
-  'pageant-angels': 'Children wearing halos and white wings in the Christmas Eve pageant',
+  'pageant-angels': 'Children dressed as angels stand behind a shepherd in the Christmas Eve pageant',
   archive: 'A historic photograph of the church on St. Charles Avenue',
   george: 'The window telling the story of St. George',
   plans: 'An architectural drawing of the church façade',
@@ -612,14 +612,15 @@ const serviceTime = iso => parishDate(iso, { timeStyle: 'short' }).replace(':00'
 const christmasDate = parishDate(pageantStart, { dateStyle: 'full' })
 export const pageantTime = serviceTime(pageantStart)
 pages['/christmas-eve'] = {
-  title: 'Christmas Eve Service for Kids in New Orleans | St. George’s',
-  desc: 'Bring the kids to St. George’s Episcopal Church in Uptown New Orleans on Christmas Eve. Join the Nativity pageant without rehearsal or watch from your pew.',
+  title: 'Christmas Eve Mass with Kids in New Orleans | St. George’s',
+  desc: 'Bring the kids to St. George’s in Uptown New Orleans for Christmas Eve Mass with Holy Communion, a Nativity pageant and “Silent Night” by candlelight.',
   pic: 'sanctuary',
   body: `<div class="pageintro christmas-intro"><div class="wrap">
     <div>
       <p class="loc">St. George’s Episcopal Church</p>
       <h1>Christmas Eve with kids in New Orleans</h1>
-      <p class="sub">All children and families are welcome at our Christmas Eve Mass. Kids can join our annual Children’s Christmas Pageant on the spot. No rehearsal needed!</p>
+      <p class="sub">Join us for a full Christmas Eve Mass with Holy Communion. Kids of all ages are welcome, whether they join the Children’s Christmas Pageant or watch with you. No rehearsal needed!</p>
+      <p class="sub">At the end of Mass, we dim the church lights and sing “Silent Night” together by candlelight.</p>
       <p class="seasonal"><time datetime="${pageantStart}">${christmasDate} <span>at ${pageantTime}</span></time></p>
       <p class="regular">We’ll post the next Christmas Eve service time here once it’s confirmed.</p>
       <p>4600 St. Charles Avenue, New Orleans, LA 70115</p>

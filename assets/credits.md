@@ -64,4 +64,4 @@ The quotation is from paragraph 3 of [William P. Richardson Jr.’s June 28, 197
 
 ## Christmas Eve pageant · December 16, 2026
 
-The manger, angels and king photographs were supplied for the parish website. The web copies omit camera metadata and show only the angels from the wider sanctuary photograph.
+The manger, angels and king photographs were supplied for the parish website. Both web sizes of the angels and shepherd photo use the supplied crop. The web copies omit camera metadata.
