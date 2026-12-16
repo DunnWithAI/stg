@@ -79,15 +79,19 @@ with sync_playwright() as pw:
         p.click('.christmas-banner')
         p.wait_for_url(base+'/christmas-eve')
         assert 'Christmas Eve with kids in New Orleans' in p.inner_text('h1')
-        assert 'December 24, 2026 at 4 pm' in p.inner_text('.christmas-intro')
-        assert 'No rehearsal' in p.inner_text('.christmas-intro')
+        intro = p.inner_text('.christmas-intro')
+        assert 'December 24, 2026 at 4 pm' in intro
+        assert 'No rehearsal' in intro
+        assert 'full Christmas Eve Mass with Holy Communion' in intro
+        assert 'Silent Night' in intro and 'candlelight' in intro
         assert all(word in p.inner_text('#pageant') for word in ['costumes', 'pew', 'pray-ground', 'toys'])
         photos = p.locator('.pageant-portraits img, #pageant img')
         assert photos.count() == 3
         photos.last.scroll_into_view_if_needed()
         photos.evaluate_all('images => Promise.all(images.map(img => img.decode()))')
+        angels = photos.last.bounding_box()
+        assert abs(angels['height'] - angels['width'] * 519 / 565) < 1
         if width == 390:
-            angels = photos.last.bounding_box()
             assert p.locator('#pageant h3').first.bounding_box()['y'] >= angels['y'] + angels['height'] + 16
         assert '4600+St+Charles' in p.get_attribute('.christmas-intro .btn', 'href')
         with p.expect_download() as download:
