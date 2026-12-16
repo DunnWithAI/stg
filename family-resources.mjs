@@ -433,7 +433,9 @@ export function registerFamilyResources({ page, entry, photo, btn, link, row }) 
       entry(
         'advent',
         'Waiting for Christmas',
-        `<h3>Four Sundays of Advent</h3><p>Put four paper stars on the refrigerator. Each Sunday, write or draw one thing you’re hoping for on a star. Look back at the first one when you get to the fourth.</p><h3>Christmas lasts twelve days</h3><p>After the presents are open, read Luke 2:1–20. Let a child decide who will be a shepherd, an angel or a very sleepy sheep. Keep a favorite carol going until Epiphany.</p>`,
+        `<h3>Four Sundays of Advent</h3><p>Put four paper stars on the refrigerator. Each Sunday, write or draw one thing you’re hoping for on a star. Look back at the first one when you get to the fourth.</p>
+        <p>On <a href="/christmas-eve">Christmas Eve at St. George’s</a>, children can help tell the Nativity story in our pageant.</p>
+        <h3>Christmas lasts twelve days</h3><p>After the presents are open, read Luke 2:1–20. Let a child decide who will be a shepherd, an angel or a very sleepy sheep. Keep a favorite carol going until Epiphany.</p>`,
       ) +
       entry(
         'carnival',

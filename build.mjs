@@ -1,7 +1,7 @@
 import { delivery, immutable, pageCache } from './delivery.mjs'
 import { sunday } from './visit.mjs'
 import { menu, pages, redirectTree, relink } from './compact.mjs'
-import { btn, link, photo, arrow, phone, email, maps, live, pageantStart, vigilStart } from './content.mjs'
+import { btn, link, photo, arrow, phone, email, maps, live, pageantStart, pageantTime, vigilStart } from './content.mjs'
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { resolve, dirname, extname } from 'node:path'
@@ -26,7 +26,12 @@ const glyph = (key) =>
       heart: '<path d="M20 35C-18 10 15-4 20 13 25-4 58 10 20 35Z"/>',
     }[key]
   }</svg>`
-const header = `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="headerin">${brand}<button id="toggle" aria-expanded="false" aria-controls="nav">Menu<span></span></button><nav id="nav" aria-label="Primary">${Object.entries(
+const christmasBanner = `<a class="christmas-banner seasonal" href="/christmas-eve">
+  <svg aria-hidden="true" viewBox="0 0 32 36" fill="currentColor"><path d="m16 0 2.4 12.8 9-6.2-6.5 9L32 18l-11.1 2.4 6.5 9-9-6.2L16 36l-2.4-12.8-9 6.2 6.5-9L0 18l11.1-2.4-6.5-9 9 6.2Z"/></svg>
+  <span><strong>Christmas Eve at <time datetime="${pageantStart}">${pageantTime}</time></strong> Children’s pageant <span class="extra">· No rehearsal needed</span></span>
+  ${arrow}
+</a>`
+const header = (notice = '') => `<a class="skip" href="#main">Skip to content</a>${notice}<header class="mast"><div class="headerin">${brand}<button id="toggle" aria-expanded="false" aria-controls="nav">Menu<span></span></button><nav id="nav" aria-label="Primary">${Object.entries(
   menu,
 )
   .map(
@@ -50,25 +55,7 @@ const slideList = [
 const historic = `<section class="hero"><div class="slides">${slideList.map(([id, name], i) => `<div class="slide${i === 0 ? ' active' : ''}" data-name="${name}" aria-hidden="${i !== 0}">${photo(id, i === 0)}</div>`).join('')}</div><div class="wrap hero-in"><p class="loc">Uptown New Orleans</p><h1>Faith for the<br>whole family.</h1><p class="sub">Welcome to St. George’s, an Episcopal church on St. Charles Avenue where children are part of worship from the very start.</p>${action}</div>
 <div class="controls" hidden><span aria-live="polite">St. Charles Avenue</span><button aria-label="Previous photograph">${arrow}</button><button aria-label="Next photograph">${arrow}</button></div></section>`
 const rays = `<svg class="rays" aria-hidden="true" viewBox="0 0 100 85" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"><path d="m10 54 25 10M25 15l28 32M70 7l-1 29"/></svg>`
-const bright = `<section class="bright-in wrap">
-  <div>
-    <p class="loc seasonal"><time datetime="${pageantStart}">Thursday, December 24 at 4 pm</time></p>
-    <p class="loc regular">Uptown New Orleans</p>
-    <h1><span class="seasonal">Christmas Eve.</span><span class="regular">Bring the kids.</span><br><span>Wiggles and all.</span></h1>
-    <div class="seasonal">
-      <div class="sub">
-        <p>All children and families are welcome at our Christmas Eve service. Come as you are for our annual Children’s Christmas Pageant. We have plenty of costumes and parts for all ages. <strong>No rehearsal needed!</strong></p>
-        <p>Kids can also sit with you in a pew or play with toys in our <span>pray-ground</span> near the altar.</p>
-      </div>
-      <div class="links">${btn('/calendar#christmas', 'Service details')}${link('/visit#arrival', 'Map &amp; parking')}</div>
-    </div>
-    <div class="regular">
-      <p class="sub">Come to St. George’s on Sunday at 8:00 or 10:30&nbsp;am. At 10:30, kids can sit with you, play near the altar or join Sunday school.</p>
-      ${action}
-    </div>
-  </div>
-  <div class="arch">${photo('choristers', true)}${rays}${glyph('heart')}</div>
-</section>`
+const bright = `<section class="bright-in wrap"><div><p class="loc">Uptown New Orleans</p><h1>Bring the kids.<br><span>Wiggles and all.</span></h1><p class="sub">Come to St. George’s on Sunday at 8:00 or 10:30&nbsp;am. At 10:30, kids can sit with you, play near the altar or join Sunday school.</p>${action}</div><div class="arch">${photo('choristers', true)}${rays}${glyph('heart')}</div></section>`
 const quiet = `<section class="quiet-in"><div class="quietpic">${photo('sanctuary', true)}</div><div><p class="loc">New Orleans, Louisiana</p><h1>Welcome to<br>St. George’s</h1><p class="sub">An Episcopal parish on St. Charles Avenue. Join us for prayer, music and Holy Communion. Children are welcome at every service.</p>${action}</div></section>`
 const home = (mode) => `${[historic, bright, quiet][mode]}${service}
 <section class="wrap pairblock first" id="first-visit" tabindex="-1">
@@ -101,6 +88,29 @@ const schema = {
     addressCountry: 'US',
   },
 }
+const pageantName = 'Christmas Eve Service and Children’s Christmas Pageant'
+function pageantSchema(url, image) {
+  return JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Event', name: pageantName,
+    startDate: pageantStart, url, image, description: pages['/christmas-eve'].desc,
+    location: { '@type': 'Place', name: schema.name, address: schema.address },
+    organizer: { '@type': 'Organization', name: schema.name, url: schema.url },
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+  })
+}
+function pageantCalendar() {
+  const stamp = date => date.toISOString().slice(0, 19).replace(/[-:]/g, '') + 'Z'
+  // Only the start is confirmed. Leave the end open rather than assuming a Sunday duration.
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//St Georges New Orleans//Christmas Eve//EN',
+    'BEGIN:VEVENT', 'UID:christmas-eve-' + pageantStart.slice(0, 10) + '@stgeorge-nola.org',
+    'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(new Date(pageantStart)),
+    'SUMMARY:' + pageantName,
+    'LOCATION:' + [schema.address.streetAddress, schema.address.addressLocality, schema.address.addressRegion].join('\\, '),
+    'URL:' + host + '/christmas-eve', 'END:VEVENT', 'END:VCALENDAR', '',
+  ].join('\r\n')
+}
 function render(path, files) {
   const mode = variants.indexOf(path),
     p = pages[path],
@@ -113,8 +123,8 @@ function render(path, files) {
     : err
       ? 'Page not found'
       : p?.title || 'St. George’s Episcopal Church | New Orleans'
-  const mast =
-    mode < 0 ? header : header.replace('class="join" href="/welcome"', 'class="join" href="#first-visit"')
+  const mast = mode < 0 ? header() : header(path === '/' ? christmasBanner : '')
+    .replace('class="join" href="/welcome"', 'class="join" href="#first-visit"')
   const body = opt
     ? compare
     : err
@@ -124,9 +134,16 @@ function render(path, files) {
         : p.body ?? `<div class="pageintro${path === '/weddings' ? ' wedding-intro' : ''}"><div class="wrap"><div><p class="loc">${p.group}</p><h1>${p.h}</h1><p class="sub">${p.desc}</p>${p.actions}</div>${photo(p.pic, true)}</div></div><div class="wrap prose">${p.html}</div>`
   const { main, head, scripts } = files.prepare(body, path)
   // Set the no-script default at build time. Recheck before paint on cached pages.
-  const until = path === '/' ? pageantStart : path === '/calendar' ? vigilStart : null
+  const until = path === '/calendar' ? vigilStart : path === '/' || path === '/christmas-eve' ? pageantStart : null
   const seasonClass = until && Date.now() < Date.parse(until) ? ' class="christmas"' : ''
-  const season = until ? `<script>document.documentElement.classList.toggle('christmas', Date.now() < Date.parse('${until}'))</script>` : ''
+  const event = path === '/christmas-eve' && seasonClass
+    ? `<script type="application/ld+json" id="pageant-event">${pageantSchema(canonical, host + files.asset('assets/' + p.pic + '.webp'))}</script>`
+    : ''
+  const season = until ? `${event}<script>
+    const upcoming = Date.now() < Date.parse('${until}')
+    document.documentElement.classList.toggle('christmas', upcoming)
+    if (!upcoming) document.getElementById('pageant-event')?.remove()
+  </script>` : ''
   const analytics = privatePage || review ? '' : `<script src="${files.asset('analytics.js')}" defer></script>`
   return `<!doctype html><html lang="en"${seasonClass}><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <meta name="description" content="${p?.desc || desc}">${privatePage ? '<meta name="robots" content="noindex">' : ''}
@@ -145,6 +162,7 @@ function build() {
   rmSync(output, { recursive: true, force: true })
   mkdirSync(output, { recursive: true })
   const files = delivery(save)
+  save('christmas-eve.ics', pageantCalendar())
   for (const license of ['dm-sans','newsreader','fraunces']) {
     const file = 'assets/' + license + '-OFL.txt'
     save(file, readFileSync(file))
@@ -168,6 +186,7 @@ function build() {
 if (process.argv.includes('--serve')) {
   const mime = {
     '.webp': 'image/webp',
+    '.ics': 'text/calendar',
     '.svg': 'image/svg+xml',
     '.woff2': 'font/woff2',
     '.css': 'text/css',
