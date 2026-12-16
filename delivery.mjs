@@ -72,6 +72,7 @@ export function delivery(save) {
     // Inline the small compressed style bundle to avoid a network round trip
     // before first paint. Keep the order of the authored cascade.
     const files = ['tokens.css','site.css','compact.css']
+    if (route === '/' || route === '/calendar') files.push('christmas.css')
     if (route === '/team' || route === '/history') files.push('about.css')
     files.push('visit.css')
     if (route === '/weddings') files.push('ceremony.css')

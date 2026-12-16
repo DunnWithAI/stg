@@ -1,0 +1,54 @@
+/* Hallmark · macrostructure: Split Studio · tone: playful · anchor hue: evergreen */
+html:not(.christmas) .seasonal,
+.christmas .regular,
+.christmas .arch :is(.symbol, .rays) {
+  display: none;
+}
+.bright-in .loc.seasonal {
+  font-size: clamp(16px, 1.5vw, 24px);
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+.bright-in h1 :is(.regular, .seasonal) {
+  color: var(--ink);
+}
+.bright-in .seasonal .sub p + p {
+  margin-top: var(--space-md);
+}
+.bright-in .seasonal strong {
+  color: var(--coral);
+}
+.bright-in .seasonal :is(strong, span), #christmas time {
+  white-space: nowrap;
+}
+.christmas .arch::before,
+.christmas .arch::after {
+  content: '';
+  position: absolute;
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+.christmas .arch::before {
+  width: 23%;
+  aspect-ratio: 1;
+  top: -3%;
+  left: -3%;
+  background-image: url(/assets/pageant-star.svg);
+}
+.christmas .arch::after {
+  width: 37%;
+  aspect-ratio: 200 / 168;
+  bottom: -6%;
+  right: -8%;
+  background-image: url(/assets/pageant-lamb.svg);
+}
+#christmas h2 {
+  margin-bottom: var(--space-sm);
+}
+@media (max-width: 760px) {
+  #christmas {row-gap: var(--space-lg)}
+}
+@media (max-width: 360px) {
+  .bright-in .loc.seasonal::before {width: var(--space-md)}
+}
