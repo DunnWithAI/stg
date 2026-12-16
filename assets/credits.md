@@ -61,3 +61,7 @@ Sanborn Map Company, New Orleans, Orleans Parish, Louisiana. Library of Congress
 - [sanborn-1909](https://tile.loc.gov/image-services/iiif/service:gmd:gmd401m:g4014m:g4014nm:g03376190905:03376_05_1909-0486/2550,5120,2640,2200/1560,1300/0/default.jpg) · [1909, volume 5, sheet 486](https://www.loc.gov/resource/g4014nm.g03376190905/?sp=66)
 
 The quotation is from paragraph 3 of [William P. Richardson Jr.’s June 28, 1973 statement](https://exhibits.lgbtran.org/exhibits/show/upstairs-lounge-fire/item/64), St. George’s records via the Rev. Richard Easterling, LGBTQ Religious Archives Network. The archive hosts the complete original and transcript.
+
+## Christmas Eve pageant · December 16, 2026
+
+The manger, angels and king photographs were supplied for the parish website. The web copies omit camera metadata and show only the angels from the wider sanctuary photograph.

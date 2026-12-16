@@ -83,6 +83,9 @@ node_modules/
 !/assets/responsive/360-lauren.webp
 !/assets/responsive/360-neighbors.webp
 !/assets/responsive/360-organ.webp
+!/assets/responsive/360-pageant-angels.webp
+!/assets/responsive/360-pageant-king.webp
+!/assets/responsive/360-pageant-manger.webp
 !/assets/responsive/360-pipes.webp
 !/assets/responsive/360-plans.webp
 !/assets/responsive/360-rafters.webp
@@ -117,6 +120,8 @@ node_modules/
 !/assets/responsive/640-lauren.webp
 !/assets/responsive/640-neighbors.webp
 !/assets/responsive/640-organ.webp
+!/assets/responsive/640-pageant-king.webp
+!/assets/responsive/640-pageant-manger.webp
 !/assets/responsive/640-pipes.webp
 !/assets/responsive/640-plans.webp
 !/assets/responsive/640-rafters.webp
@@ -176,6 +181,9 @@ node_modules/
 !/assets/lauren.webp
 !/assets/neighbors.webp
 !/assets/organ.webp
+!/assets/pageant-angels.webp
+!/assets/pageant-king.webp
+!/assets/pageant-manger.webp
 !/assets/pipes.webp
 !/assets/plans.webp
 !/assets/rafters.webp

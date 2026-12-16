@@ -45,14 +45,17 @@ export function delivery(save) {
     const backdrop = route === '/' && file === 'archive.webp'
     if (!backdrop || !candidates.length) candidates.push([info.width, original])
     const srcset = candidates.map(([w, url]) => url + ' ' + w + 'w').join(', ')
+    const lazy = tag.includes('loading="lazy"')
     let sizes = tag.match(/\ssizes="([^"]+)"/)?.[1] || '100vw'
     if (first && route === '/') sizes = '(max-width: 760px) 84vw, (max-width: 1600px) 40vw, 625px'
+    else if (route === '/christmas-eve' && !lazy)
+      sizes = '(max-width: 760px) 44vw, (max-width: 990px) 40vw, (max-width: 1600px) 19vw, 304px'
     else if (backdrop) sizes = '100vw'
     else if (first && route === '/history') sizes = '(max-width: 950px) min(86vw, 680px), min(45vw, 596px)'
     else if (route === '/team') sizes = '(max-width: 900px) 42vw, min(21vw, 270px)'
     else if (first && !['/tradition','/oaks'].includes(route))
       sizes = '(max-width: 760px) 100vw, (max-width: 1600px) 43vw, 688px'
-    if (tag.includes('loading="lazy"')) sizes = 'auto, ' + sizes
+    if (lazy) sizes = 'auto, ' + sizes
     const rest = tag.replace(/\s(?:src|srcset|sizes|width|height|fetchpriority)="[^"]*"/g, '').slice(0,-1)
     return `${rest} width="${info.width}" height="${info.height}" src="${original}" srcset="${srcset}" sizes="${sizes}"${first ? ' fetchpriority="high"' : ''}>`
   }
