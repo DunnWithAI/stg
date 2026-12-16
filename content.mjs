@@ -240,7 +240,8 @@ page(
     entry(
       'participate',
       'A part of their own',
-      `<p>Our seasonal children’s choir is for grades 1–5. Older children can learn to carry the cross and help at the altar during the 10:30 service.</p>${row(music, serve, link('/outreach-ministries#families', 'Serve together'))}`,
+      `<p>Our seasonal children’s choir is for grades 1–5. Older children can learn to carry the cross and help at the altar during the 10:30 service.</p>
+      <p>On <a href="/christmas-eve">Christmas Eve</a>, kids of all ages can join our Nativity pageant without a rehearsal.</p>${row(music, serve, link('/outreach-ministries#families', 'Serve together'))}`,
     ) +
     entry(
       'home',
@@ -603,6 +604,47 @@ page(
 // The December 10, 2026 Dragon Dispatch lists both services in New Orleans time.
 export const pageantStart = '2026-12-24T16:00:00-06:00'
 export const vigilStart = '2026-12-24T23:30:00-06:00'
+const parishDate = (iso, options) => new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', ...options })
+const serviceTime = iso => parishDate(iso, { timeStyle: 'short' }).replace(':00', '').toLowerCase()
+const christmasDate = parishDate(pageantStart, { dateStyle: 'full' })
+export const pageantTime = serviceTime(pageantStart)
+pages['/christmas-eve'] = {
+  title: 'Christmas Eve Service for Kids in New Orleans | St. George’s',
+  desc: 'Bring the kids to St. George’s Episcopal Church in Uptown New Orleans on Christmas Eve. Join the Nativity pageant without rehearsal or watch from your pew.',
+  pic: 'sanctuary',
+  body: `<div class="pageintro christmas-intro"><div class="wrap">
+    <div>
+      <p class="loc">St. George’s Episcopal Church</p>
+      <h1>Christmas Eve with kids in New Orleans</h1>
+      <p class="sub">All children and families are welcome at our Christmas Eve Mass. Kids can join our annual Children’s Christmas Pageant on the spot. No rehearsal needed!</p>
+      <p class="seasonal"><time datetime="${pageantStart}">${christmasDate} <span>at ${pageantTime}</span></time></p>
+      <p class="regular">We’ll post the next Christmas Eve service time here once it’s confirmed.</p>
+      <p>4600 St. Charles Avenue, New Orleans, LA 70115</p>
+      ${row(btn(maps, 'Get directions'), `<a class="textlink seasonal" href="/christmas-eve.ics" download="christmas-eve.ics">Add to calendar${arrow}</a>`)}
+    </div>
+    ${photo('sanctuary', true)}
+  </div></div>
+  <div class="wrap prose">
+    ${entry('pageant', 'A part for every age',
+      `<h3>Can we join if we’re just visiting?</h3>
+      <p>Yes! Even if this is your first time at St. George’s, your child can help tell the story of Jesus’ birth. Come as you are. We have plenty of costumes and roles for children of all ages.</p>
+      <p>Kids can decide when they arrive. If you already know they’d like to join in, you can <a href="mailto:${lauren}?subject=Christmas%20pageant">email Lauren</a> to help us plan for costumes.</p>
+      <h3>What if my child would rather watch?</h3>
+      <p>There’s room in the pew with you. If your little one needs to move, our pray-ground near the altar has toys and books. You can stay together and still see the pageant.</p>
+      <h3>What if my toddler makes noise?</h3>
+      <p>We’re glad they’re here. A giggle, a question or a good cry is welcome in church.</p>`)}
+    <section class="grid feature christmas-arrival" id="directions">
+      ${photo('arrival')}
+      <div>
+        <h2>Finding St. George’s</h2>
+        <p>Look for the red sign by the brick arches at St. Charles Avenue and Cadiz Street in Uptown New Orleans. The St. Charles streetcar runs right past the church.</p>
+        <p>There’s street parking in the neighborhood. You can drop off passengers on St. Charles Avenue. If you’re bringing a stroller, the elevator entrance on St. Charles takes you upstairs to the sanctuary.</p>
+        ${row(link('/visit#arrival', 'Map &amp; parking'), link('/visit#inside', 'Look inside'))}
+      </div>
+    </section>
+    ${entry('more', 'More for families', row(link('/calendar#christmas', 'Christmas Eve services'), link('/families', 'Sunday with kids'), link('/faith-at-home/seasons#advent', 'Christmas at home')))}
+  </div>`,
+}
 page(
   'upcoming-events',
   'Parish Calendar | St. George’s New Orleans',
@@ -615,19 +657,17 @@ page(
     `<section class="entry" id="christmas">
       <div>
         <h2 class="seasonal">Christmas Eve</h2>
-        <p class="seasonal">Thursday, December 24, 2026</p>
+        <p class="seasonal">${christmasDate}</p>
         <h2 class="regular">Advent and Christmas</h2>
       </div>
       <div>
         <div class="seasonal">
-          <h3><time datetime="${pageantStart}">4 pm</time> Mass &amp; Children’s Christmas Pageant</h3>
-          <p>There’s always room for one more sheep! Your child can join the pageant even if it’s your first visit. Come as you are. We have costumes and parts for all ages, and there’s no rehearsal.</p>
-          <p>Kids can also sit with you in a pew or play with toys in the pray-ground near the altar.</p>
-          <p>You can <a href="mailto:${lauren}?subject=Christmas%20pageant">email Lauren</a> to help us plan for costumes, or decide when you arrive.</p>
-          <h3><time datetime="${vigilStart}">11:30 pm</time> Christmas Vigil</h3>
+          <h3><time datetime="${pageantStart}">${pageantTime}</time> Mass &amp; Children’s Christmas Pageant</h3>
+          <p>Kids can join the pageant without a rehearsal, sit with you in a pew or play in the pray-ground near the altar.</p>
+          <h3><time datetime="${vigilStart}">${serviceTime(vigilStart)}</time> Christmas Vigil</h3>
         </div>
         <p class="regular">Children are welcome at every service. They can sit with you in a pew or play in our pray-ground near the altar.</p>
-        ${row(link('/welcome#arrival', 'Parking and directions'), link('/faith-at-home/seasons#advent', 'Christmas at home'))}
+        ${row(link('/christmas-eve', 'Christmas Eve with kids'), link('/welcome#arrival', 'Parking and directions'))}
       </div>
     </section>`,
 )
