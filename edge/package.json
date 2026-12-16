@@ -1,0 +1,1 @@
+{"name":"stg-calendar","type":"module","private":true,"devDependencies":{"@cloudflare/vite-plugin":"^2.0.3","vite":"^8.4.3"},"dependencies":{"ical.js":"^2.2.1"}}

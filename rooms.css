@@ -1,0 +1,121 @@
+/* Events & Gatherings */
+.event-rooms,
+.event-ideas {
+  display: grid;
+  gap: 40px 3%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.event-rooms {
+  margin-top: 36px;
+}
+.room-shortcuts {
+  display: none;
+}
+#kitchen .room-cover img {
+  object-position: 50% 12%;
+}
+.room-cover {
+  display: block;
+  text-decoration: none;
+}
+.room-cover img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-position: 50% 35%;
+  margin-bottom: 24px;
+}
+.room-cover h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.room-cover .arrow {
+  width: 26px;
+}
+.event-rooms ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.event-rooms li {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.event-rooms li a {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.event-rooms a:hover {
+  text-decoration: underline;
+}
+.event-ideas {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  column-gap: 9%;
+}
+.event-ideas img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-position: 50% 32%;
+  margin: 26px 0;
+}
+.event-ideas article {
+  scroll-margin-top: 28px;
+}
+.event-ideas article + article {
+  padding-top: 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.event-ideas article:target h3 {
+  color: var(--coral);
+}
+.room-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 0;
+  margin: 0 0 16px;
+  border: 0;
+}
+.room-options legend {
+  font-weight: 600;
+  padding: 0;
+}
+.room-options label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.room-options input {
+  width: 19px;
+  height: 19px;
+  margin: 0 8px 0 0;
+  accent-color: var(--pine);
+}
+@media (max-width: 850px) {
+  .room-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    font-weight: 600;
+  }
+  .room-shortcuts a {
+    padding-block: 10px;
+  }
+  .event-rooms article {
+    scroll-margin-top: 20px;
+  }
+  .event-rooms,
+  .event-ideas {
+    grid-template-columns: 1fr;
+  }
+  .room-cover img,
+  .event-ideas img {
+    max-height: 330px;
+  }
+}

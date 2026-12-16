@@ -1,0 +1,106 @@
+/* The arch echoes the sanctuary windows. Keep the page index outside the invitation. */
+.inner.bright:has(.wedding-intro) {
+  --paper: #faf6ed;
+  --cream: #faf6ed;
+}
+.wedding-intro .wrap {
+  grid-template-columns: 1fr 1.12fr;
+  padding-block: clamp(32px, 3.6vw, 60px) clamp(40px, 4.5vw, 80px);
+  gap: 5%;
+}
+.wedding-intro .wrap > div {
+  text-align: center;
+}
+.wedding-intro .loc {
+  display: block;
+  color: #86632f;
+  font-size: clamp(11px, .9vw, 14px);
+  letter-spacing: .17em;
+  margin-bottom: 26px;
+}
+.wedding-intro .loc::before {
+  display: none;
+}
+.inner.bright .wedding-intro h1 {
+  font: 400 clamp(54px, 6vw, 96px)/.99 var(--font-display);
+  letter-spacing: -.045em;
+}
+.wedding-intro .sub {
+  margin: 20px auto 30px;
+  max-width: 39ch;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.inner.bright .wedding-intro img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.13;
+  object-position: 56% 50%;
+  border-radius: 50% 50% 2px 2px / 56.5% 56.5% 2px 2px;
+  outline: 1px solid #b8a47b;
+  outline-offset: 8px;
+}
+.wedding-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 80px);
+  border-block: 1px solid var(--line);
+  padding-block: 8px;
+}
+.wrap.prose:has(.wedding-nav) {
+  padding-top: 0;
+}
+.prose .wedding-nav a {
+  font-size: clamp(15px, 1.12vw, 18px);
+  font-weight: 550;
+  text-decoration: none;
+  padding-block: 12px;
+  line-height: 1.4;
+}
+.wedding-nav a:hover {
+  text-decoration: underline;
+}
+.wedding-nav a::first-letter {
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .wedding-intro .wrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 30px;
+    padding-block: 24px 32px;
+  }
+  .inner.bright .wedding-intro img {
+    grid-row: 1;
+    width: min(83%, 430px);
+    aspect-ratio: 1.52;
+    border-radius: 50% 50% 2px 2px / 73% 73% 2px 2px;
+    outline-offset: 5px;
+  }
+  .wedding-intro .loc {
+    margin-bottom: 16px;
+  }
+  .inner.bright .wedding-intro h1 {
+    font-size: clamp(43px, 11vw, 62px);
+    max-width: 10ch;
+    margin: auto;
+  }
+  .wedding-intro .sub {
+    margin-block: 12px 20px;
+    font-size: 16px;
+  }
+  .wedding-nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+@media (max-width: 600px) {
+  .wedding-nav a span {
+    display: none;
+  }
+  .prose .wedding-nav a {
+    font-size: clamp(14px, 3.8vw, 15px);
+    padding-block: 14px;
+  }
+}

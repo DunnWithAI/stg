@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 42 776 776">
+  <title>St. George’s</title>
+  <path fill="#862047" d="M810 810H430a380 380 0 1 1 380-380Z"/>
+  <path fill="#FFEA90" d="M746 746H430a316 316 0 1 1 316-316Z"/>
+  <path fill="#00B9C4" stroke="#193244" stroke-linejoin="round" stroke-width="18"
+    d="M208 208C289 320 241 391 292 451Q230 514 150 560Q244 580 314 618Q328 720 423 744Q447 670 505 651Q477 553 495 495Q553 477 651 505Q670 447 744 423Q720 328 618 314Q580 244 560 150Q514 230 451 292C391 241 320 289 208 208Z"/>
+  <path fill="#FFFCEF" stroke="#193244" stroke-width="15" stroke-linejoin="round"
+    d="M495 495Q401 413 451 292Q549 365 495 495Q413 401 292 451Q365 549 495 495Q361 505 314 618Q445 625 495 495Q505 361 618 314Q625 445 495 495Z"/>
+  <path fill="#FFFCEF" stroke="#4A2C40" stroke-width="16" d="M746 746Q606 659 651 505L746 546Z M746 746Q659 606 505 651L546 746Z"/>
+  <circle cx="495" cy="495" r="44" fill="#982340"/>
+</svg>

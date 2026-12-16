@@ -1,0 +1,158 @@
+.sunday-list {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  margin: 24px 0;
+}
+.sunday-list .loc {
+  margin: 0 0 12px;
+}
+[data-times] > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+}
+.sunday-list [data-times] h3 {
+  font: 650 clamp(17px, 1.4vw, 22px) / 1.3 var(--font-body);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+[data-times] > div span {
+  grid-column: 1;
+  color: var(--gray);
+}
+[data-times] > div a {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 1px;
+}
+.first .sunday-list p.sunday-source,
+.sunday-source {
+  font-size: 14px;
+  color: var(--gray);
+  margin: 12px 0 0;
+}
+.visit-answers details {
+  border-top: 1px solid var(--line);
+  margin-bottom: 0;
+  padding: 8px 0;
+}
+.visit-answers details[open] {
+  padding-bottom: 20px;
+}
+.visit-answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+.visit-answers summary::-webkit-details-marker {
+  display: none;
+}
+.visit-answers summary:after {
+  content: '+';
+  font-size: 23px;
+  color: var(--coral);
+}
+.visit-answers details[open] summary:after {
+  content: '−';
+}
+#teachers img {
+  object-position: center 33%;
+  height: auto;
+  max-height: 540px;
+  aspect-ratio: 4/5;
+}
+.arrive-details {
+  margin-top: 32px;
+}
+.wedding-steps {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.wedding-steps li {
+  display: block;
+  padding-left: 2em;
+  position: relative;
+}
+.wedding-steps li::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: .3em;
+  width: .4em;
+  height: .8em;
+  border: solid var(--pine);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.intake,
+#wedding-terms {
+  padding: 22px;
+  background: var(--soft);
+  margin: 24px 0;
+}
+#wedding-terms h3 {
+  margin-top: 0;
+}
+.intake [role='status'],
+.register p {
+  margin-top: 14px;
+}
+.intake button {
+  max-width: 100%;
+}
+#resources .pathlist a,
+#library .pathlist a {
+  font-size: clamp(21px, 1.9vw, 29px);
+  line-height: 1.12;
+  padding-block: 16px;
+}
+#resources .grid {
+  align-items: start;
+}
+#special-events p {
+  margin-top: 12px;
+}
+#special-events a {
+  display: block;
+}
+#nav .menu {
+  max-height: min(74vh, 650px);
+  overflow-y: auto;
+}
+@media (max-width: 990px) {
+  #nav .menu {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+@media (max-width: 520px) {
+  [data-times] > div {
+    grid-template-columns: 1fr;
+    padding: 10px 0;
+  }
+  [data-times] > div a {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    padding: 4px 0;
+  }
+  .sunday-list {
+    margin: 16px 0;
+    padding: 14px 0;
+  }
+  .intake,
+  #wedding-terms {
+    padding: 16px;
+  }
+  #teachers img {
+    max-height: 360px;
+  }
+}

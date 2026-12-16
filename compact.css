@@ -1,0 +1,44 @@
+.quicklinks {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(14px,2.5vw,34px);
+  margin-top:24px;
+}
+.quicklinks .textlink {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0;
+  line-height:1.25;
+  font-size:clamp(15px,1.23vw,19px);
+  border-color:color-mix(in srgb, var(--pine) 25%, transparent);
+}
+.quicklinks .arrow {transform:rotate(90deg)}
+.ministry #families {border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
+#members .links + p {margin-top:24px}
+.ministry h3:not(:first-child) {margin-top:32px}
+.ministry img {height:clamp(300px,33vw,520px)}
+.ministry .links {margin-top:12px}
+.chapter .topic,.chapter .feature {margin-bottom:30px}
+.chapter .feature {display:block}
+.chapter img {height:220px;margin-bottom:22px}
+.chapter :target {scroll-margin-top:32px}
+#nav .menu a[href="/weddings"] {border:0;margin-top:0;padding-top:10px}
+#nav .menu a[href="/event-space"] {border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
+@media(max-width:760px){
+  .ministry img {height:clamp(185px,58vw,320px)}
+  .ministry {row-gap:22px}
+  .quicklinks .textlink {min-height:48px;font-size:15px}
+  .quicklinks .arrow {width:16px}
+  .entry.chapter {row-gap:22px}
+}
+@media(max-width:365px) {
+  .quicklinks {grid-template-columns:1fr}
+}
+
+
+/* Keep the name, address and actions for each hotel or venue together. */
+.prose section[id^="place-"] {padding-block:clamp(24px,3vw,44px)}
+.prose section[id^="place-"] h2 {font-size:clamp(30px,3vw,44px); margin-bottom:12px}
+.prose section[id^="place-"] .links {margin-top:14px}
+.prose section[id^="place-"] .kicker {margin-bottom:8px}

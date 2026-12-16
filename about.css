@@ -1,0 +1,170 @@
+/* Hallmark · genre: editorial · macrostructure: illustrated history and directory · design-system: design.md · designed-as-app */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+.directory, .parish-story {
+  max-width: 1160px;
+  margin-block: clamp(36px,5vw,80px) clamp(56px,7vw,100px);
+}
+.directory :is(ul,dl), .parish-story figure {margin:0;padding:0;list-style:none}
+.directory :is(a, address), .parish-story a {font-style:normal;text-decoration-thickness:1px}
+.directory :is(h1,h2), .parish-story :is(h1,h2) {text-wrap:pretty}
+.directory [id], .parish-story [id] {scroll-margin-block-start:24px}
+.directory-heading, .directory #vestry {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:28px;
+}
+.directory-heading address {
+  display:grid;
+  grid-template-columns: auto auto;
+  justify-items:start;
+  align-items:baseline;
+  gap:4px 20px;
+  font-size:clamp(15px,1.2vw,18px);
+}
+.directory-heading address a:last-child {grid-column:1/-1}
+.directory .faces {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:28px clamp(18px,2vw,36px);
+  margin-block:clamp(32px,3.4vw,52px);
+}
+.faces img {aspect-ratio: 1 / 1.12;height:auto;object-position:50% 18%;margin-bottom:18px}
+.directory li h2 {
+  font:500 clamp(24px,2vw,32px)/1.14 var(--font-display);
+  letter-spacing:-.025em;
+}
+.directory li h2 a {text-underline-offset:5px;text-decoration-color:var(--leaf)}
+.directory li p {margin-top:6px;color:var(--gray);line-height:1.4}
+.directory .staff-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  padding-block:clamp(26px,3vw,44px);
+  border-block:1px solid var(--line);
+}
+.directory #vestry {align-items:start; margin-top:clamp(40px,5vw,72px)}
+.directory #vestry h2 {font-size:clamp(34px,3.35vw,52px);margin-bottom:18px}
+.directory #vestry > div:first-child {width:35%}
+.directory #vestry p+p {margin-top:16px}
+.vestry-roster {width:58%;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8%}
+.vestry-roster dl {display:block}
+.vestry-roster dl div {display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.vestry-roster dl div+div {border-top:1px solid var(--line)}
+.vestry-roster :is(dd,dt,li) {padding:9px 0;border:0}
+.vestry-roster dt {font-size:.91em;color:var(--gray)}
+.vestry-roster dd {font-weight:600}
+
+.parish-story img {height:auto}
+.parish-story figcaption {font-size:14px;line-height:1.45;color:var(--gray);margin-top:10px}
+.story-opening {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  column-gap:6%;
+  align-items:center;
+}
+.story-opening figure {grid-area:1 / 1 / 3 / 2}
+.story-opening h1 {align-self:end;margin-bottom:24px}
+.story-opening .opening-copy {align-self:start}
+.parish-story p + p {margin-top:1em}
+.parish-story .opening-copy p:first-child {
+  font:450 clamp(24px,2vw,31px)/1.24 var(--font-display);
+  letter-spacing:-.012em;
+}
+.story-body {
+  margin-top:clamp(36px,4vw,68px);
+  padding:clamp(44px,5vw,76px) 0;
+  border-block:1px solid var(--line);
+}
+.story-body section {
+  display:grid;
+  grid-template-columns:minmax(0, .38fr) minmax(0, 1fr);
+  column-gap:7%;
+  max-width:946px;
+  margin:auto;
+  align-items:start;
+}
+.story-body section+section {margin-top:clamp(42px,5vw,80px)}
+.story-body section > :is(div,h2) {grid-column:2}
+.story-body section > figure {grid-area:1 / 1 / 3 / 2}
+.story-body h2 {
+  align-self:end;
+  font-size:clamp(31px,2.6vw,44px);
+  margin-bottom:18px;
+}
+.story-body p {font-size:clamp(17px,1.34vw,20px);line-height:1.66}
+.story-body .wooden-church {display:block}
+.wooden-church > h2,.wooden-church > div:first-of-type {max-width:690px;margin-inline:auto}
+.sanborn-pair {display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+.sanborn-pair figure > a {display:block;cursor:zoom-in}
+.sanborn-pair figcaption {font-size:16px;color:var(--ink);margin-top:16px}
+.sanborn-pair strong {font:500 24px/1.2 var(--font-display);display:block;margin-bottom:6px}
+.sanborn-pair figcaption a,.rector-letter a {display:block;width:fit-content;margin-top:10px;font-weight:600}
+.map-credit {display:block;font-size:14px;color:var(--gray);margin-top:20px}
+.story-body .rector-letter {
+  clear:both;
+  padding:4px 0 4px clamp(20px,2.2vw,32px);
+  margin:32px 0;
+  border-left:3px solid var(--brass);
+}
+.rector-letter blockquote {
+  font:450 clamp(25px,2.25vw,35px)/1.24 var(--font-display);
+  letter-spacing:-.015em;
+  margin:0;
+  text-wrap:pretty;
+}
+.rector-letter figcaption {font-size:16px;margin-top:16px}
+.history-sources {max-width:946px;margin:48px auto 0;border-block:1px solid var(--line)}
+.history-sources summary {padding:20px 0;font-weight:600;color:var(--pine)}
+.history-sources ul {margin:0 0 24px;padding-left:1.25em;max-width:74ch}
+.history-sources li+li {margin-top:12px}
+.church-details {max-width:946px;margin:clamp(40px,5vw,80px) auto 0}
+.church-details h2 {font-size:clamp(34px,3.5vw,54px);margin-bottom:32px}
+.church-details > div {display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:6%}
+.church-details figcaption {margin-top:22px;font-size:var(--body);color:var(--ink);line-height:1.55}
+.church-details h3 {margin-bottom:8px;font-size:clamp(25px,2.2vw,34px);font-weight:500}
+@media(max-width:1040px) {
+  .directory #vestry {display:block}
+  .directory #vestry > div:first-child,.vestry-roster {width:100%}
+  .vestry-roster {margin-top:18px}
+  .directory li h2 {font-size:22px}
+}
+@media(max-width:900px) {
+  .directory .faces {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faces img {aspect-ratio:1.06;object-position:50% 14%}
+}
+@media(max-width:950px) {
+  .story-opening {display:block;max-width:680px;margin:auto}
+  .story-opening figure {margin-bottom:24px}
+  .story-body section {column-gap:5%}
+}
+@media(max-width:760px) {
+  .directory-heading {display:block}
+  .directory-heading address {margin-top:22px;width:fit-content}
+  .directory .faces {gap:24px 16px}
+  .faces img {aspect-ratio:1/1.14;margin-bottom:13px}
+  .directory li h2 {font-size:clamp(21px,5.25vw,26px)}
+  .directory li p {font-size:15px}
+  .directory .staff-list {grid-template-columns:minmax(0,1fr);gap:18px}
+  .directory .staff-list li p {margin-top:2px}
+  .vestry-roster {display:block}
+  .vestry-roster ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;border-top:1px solid var(--line);padding-top:16px}
+  .vestry-roster li {padding:4px 0}
+}
+@media(max-width:700px){
+  .directory h1,.parish-story h1 {font-size:clamp(40px,10vw,56px)}
+  .story-body section {display:block}
+  .story-body section > figure {margin:0 0 20px;max-width:350px}
+  .sanborn-pair {grid-template-columns:1fr}
+  .story-body section h2 {margin-bottom:20px}
+  .story-body #remembrance > figure {float:left;width:34%;margin:4px 16px 6px 0}
+  .story-body #remembrance > figure figcaption {display:none}
+  .story-body #remembrance {display:flow-root}
+  .church-details > div {display:block}
+  .church-details figure+figure {margin-top:38px}
+}
+@media(max-width:380px){
+  .directory .faces {column-gap:12px}
+  .directory .faces p {font-size:14px}
+  .directory .vestry-roster {font-size:15px}
+}

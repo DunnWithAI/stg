@@ -1,0 +1,73 @@
+"""Test the public calendar and local email drafts without submitting any inquiries."""
+from playwright.sync_api import sync_playwright
+import os,sys,json
+from pathlib import Path
+from urllib.parse import unquote
+base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4173'
+out=os.getenv('STG_SCREENSHOTS')
+with sync_playwright() as pw:
+    b=pw.chromium.launch()
+    for width in [390,1260]:
+        p=b.new_page(viewport=dict(width=width,height=890),timezone_id="America/Chicago",is_mobile=width<600,has_touch=True)
+        p.set_default_timeout(8500)
+        errors=[]
+        p.on("response",lambda r:print("SUNDAY",r.status,flush=True) if r.url.endswith("/api/sunday") else None)
+        p.on("pageerror",lambda e:errors.append(str(e)))
+        def go(path):
+            assert p.goto(base+path).status==200
+            assert p.locator('html').get_attribute('data-intake')!='live'
+            p.evaluate('document.fonts.ready')
+        def screenshot(id):
+            if not out:return
+            p.locator(id).first.evaluate("e=>e.scrollIntoView()")
+            p.wait_for_timeout(100)
+            p.screenshot(path=str(Path(out)/(id[1:]+str(width)+'.png')))
+        def unexpected(route):
+            errors.append('Unexpected form transmission')
+            route.abort()
+        p.route('**/api/requests',unexpected)
+        go('/')
+        p.click('a.btn[href="#first-visit"]')
+        if base.startswith('https:'):p.wait_for_function("""()=>document.querySelector('.sunday-source').innerText.startsWith('Parish calendar')""")
+        print(width,p.inner_text('[data-week]'),p.inner_text('[data-times]')[:134],flush=True)
+        if "DECEMBER 20" in p.inner_text('[data-week]'):
+            assert 'DTSTART:20261220T163000Z' in unquote(p.locator('[data-times] a').nth(1).get_attribute('href'))
+        screenshot('#first-visit')
+        go('/visit')
+        assert 'drop' in p.inner_text('#parking')
+        assert 'sports jerseys' in p.inner_text('#first-questions')
+        assert 'other families' not in p.inner_text('main')
+        screenshot('#first-questions')
+        go('/families')
+        screenshot('#teachers')
+        assert not p.locator('.register').count()
+        assert p.locator('#updates a[href^="mailto:"]').is_visible()
+        go('/faith-at-home/this-sunday')
+        screenshot('#story')
+        for path in ['/weddings','/event-space']:
+            go(path)
+            form=p.locator('#inquire form')
+            for name,val in dict(From="Sample",Dates='2028-05-20' if path=='/weddings' else 'Summer 2027',Time='4 pm',Guests='92').items():
+                form.locator('[name='+name+']').fill(val)
+            if path=='/event-space':form.locator('[name=Event]').fill('Meeting')
+            form.locator('button.btn').first.click()
+            assert 'temporary hold' not in p.input_value('.draft textarea')
+            assert not form.locator('.intake, [type=email]').count()
+            assert form.locator('.draft a').get_attribute('href').startswith('mailto:coordinator@stgeorge-nola.org?')
+            form.locator('[name=Dates]').fill('2028-06-01' if path=='/weddings' else 'April 2027')
+            assert not p.is_visible('.draft')
+        # Simulate a transient failure without contacting the upstream calendar.
+        attempts = []
+        today = p.evaluate("new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date())")
+        def delayed_calendar(route):
+            attempts.append(1)
+            if len(attempts)==1:
+                return route.fulfill(status=503, json={'error':'unavailable'})
+            route.fulfill(json={'asOf':today,'events':[]})
+        p.route('**/api/sunday',delayed_calendar)
+        go('/')
+        p.wait_for_function("()=>document.querySelector('.sunday-source').innerText.startsWith('Parish calendar')")
+        assert len(attempts)==2
+        assert not errors,errors
+        p.close()
+    b.close()

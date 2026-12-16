@@ -1,0 +1,55 @@
+/* Wedding planner and print layout. */
+.guest-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.guest-row input,
+#date,
+#guest select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+}
+#plan-basics .links { gap: 12px }
+#trip:empty { display: none }
+#plan-basics button { padding: 10px 14px }
+#clear-plan {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#plan-status { margin: 12px 0 }
+#plan-storage { max-width: 46ch }
+@media (max-width: 1140px) and (min-width: 761px), (max-width: 495px) {
+  .guest-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media print {
+  body:has(#print-plan.ready) > :not(#print-plan) {
+    display: none !important;
+  }
+  #print-plan.ready[hidden] {
+    display: block !important;
+    color: #172f24;
+    font-size: 11pt;
+    line-height: 1.4;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  #print-plan h2 {
+    font-size: 24pt;
+    margin-bottom: 8pt;
+  }
+  #print-plan h3 {
+    font-size: 17pt;
+    margin: 16pt 0 5pt;
+  }
+  #print-plan h3,
+  #print-plan h2 {
+    break-after: avoid;
+  }
+}

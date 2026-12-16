@@ -1,0 +1,14 @@
+{
+  "name": "st-georges-new-orleans",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compact": "node build.mjs --compact && node test.mjs --compact && PORT=4217 node build.mjs --compact --serve",
+    "build": "node build.mjs",
+    "start": "node build.mjs && node build.mjs --serve",
+    "test": "node build.mjs && node test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

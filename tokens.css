@@ -1,0 +1,67 @@
+/* Hallmark · macrostructure: Split Studio · tone: playful · anchor hue: evergreen */
+@font-face {
+  font-family: Newsreader;
+  src: url(/assets/newsreader.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/assets/dm-sans.woff2) format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(/assets/fraunces.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --stay: oklch(45% 0.08 243);
+  --both: oklch(45% 0.084 309);
+  --ink: oklch(29% 0.043 168);
+  --pine: oklch(36% 0.065 167);
+  --paper: oklch(98% 0.011 85);
+  --cream: oklch(96% 0.02 87);
+  --light: oklch(99% 0.006 90);
+  --gold: oklch(85% 0.105 82);
+  --brass: oklch(50% 0.085 68);
+  --coral: oklch(48% 0.125 39);
+  --line: oklch(84% 0.02 107);
+  --soft: oklch(93% 0.022 139);
+  --gray: oklch(43% 0.024 160);
+  --leaf: oklch(53% 0.065 155);
+  --focus: oklch(56% 0.19 42);
+  --peach: oklch(81% 0.11 42);
+  --burgundy: oklch(33% 0.074 18);
+  --navy: oklch(31% 0.044 260);
+  --font-body: DM, Arial, sans-serif;
+  --font-display: Newsreader, Georgia, serif;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --ease-out: cubic-bezier(0.17, 0.72, 0.23, 1);
+  --ease-in: cubic-bezier(0.6, 0, 0.8, 0.36);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.16, 1);
+  --gutter: clamp(20px, 7vw, 128px);
+  --section: clamp(56px, 7vw, 120px);
+  --body: clamp(16px, 1.22vw, 19px);
+}
+.bright {
+  --ink: oklch(31% 0.073 184);
+  --pine: oklch(36% 0.075 184);
+  --cream: oklch(93% 0.052 88);
+  --paper: oklch(98% 0.023 84);
+  --gold: oklch(83% 0.145 83);
+  --brass: var(--coral);
+}
+.quiet {
+  --ink: var(--navy);
+  --pine: var(--burgundy);
+  --paper: oklch(97.9% 0.009 73);
+  --cream: oklch(95% 0.014 71);
+}

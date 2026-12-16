@@ -1,0 +1,408 @@
+{
+  "altar.webp": {
+    "width": 1250,
+    "height": 937,
+    "digest": "1005946bc0b14cb9db456ace9011b0b87bbd526e440a198bfe8b9e87edb30239",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "archive.webp": {
+    "width": 1250,
+    "height": 950,
+    "digest": "4d60ed69957ee12e8d5d285bf71ac99ee28df8d611666d2cdc94303ab5f71ed4",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "arrival.webp": {
+    "width": 1570,
+    "height": 1214,
+    "digest": "dc359a7f8b91f90c6b7265b43c9db2fbfe09b3d2b30a72b5cd481e032e940060",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "ashes.webp": {
+    "width": 1250,
+    "height": 1250,
+    "digest": "7f75bfa9b73e8b0aa823df162d0b22c211ea56035c1e9323172b8cdfdf6d8300",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "cafe.webp": {
+    "width": 1024,
+    "height": 683,
+    "digest": "f72f94b5636e7ca4e99684a7109a545245cba0aa26e1d24dea345a0d73d66e60",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "ceremony.webp": {
+    "width": 1000,
+    "height": 665,
+    "digest": "277f0ccad50ffa003e1a8491efa32497040d6399eafd29fc3a3138af442e925d",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "choir.webp": {
+    "width": 1250,
+    "height": 1250,
+    "digest": "1822ac6f206fd18a7dd72537bd5350cc204893f5f62c18f60f1419099b4afa75",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "choristers.webp": {
+    "width": 1950,
+    "height": 1950,
+    "digest": "5a39eaeae09c23c63d9d57bd2f46f55587d103e3f7e28ec2a2039de0fd89c28d",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "couple.webp": {
+    "width": 1250,
+    "height": 966,
+    "digest": "f74ce4ab3ece92a7381aa1a4e4f6c932869a6fa4bbc454ecccfa426c325708dc",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "courtyard.webp": {
+    "width": 1920,
+    "height": 1134,
+    "digest": "7bd1ff944422cc9e74ffb8b5cafec857092c3354c0260b5626a96f470ba72bd2",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "emily.webp": {
+    "width": 560,
+    "height": 700,
+    "digest": "5925052a2510a5cf87170f05f79bab2f7a72d0d56bbbc62234934fabbef6159c",
+    "widths": [
+      360
+    ]
+  },
+  "font.webp": {
+    "width": 1250,
+    "height": 937,
+    "digest": "45dc8ade5852f4cf36fbcd3ceaa2edcc653eb8e4a0c6718f2b215d433c6c48a6",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "garden.webp": {
+    "width": 1250,
+    "height": 834,
+    "digest": "8489665e41159248c812679a9731196f620119ec9bd61a891bc4780eadbc1f6b",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "gate.webp": {
+    "width": 1250,
+    "height": 1667,
+    "digest": "1ecac5b96d532880b5e2ca6dae42abba279aff804c00b17ea270ff164a04ba36",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "george.webp": {
+    "width": 849,
+    "height": 1024,
+    "digest": "83cfb883e5b57217b20fa1db69542729a860a7a7b3b8cff1bc6dafd44e82eb74",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "glass.webp": {
+    "width": 1250,
+    "height": 1667,
+    "digest": "8e5deccd3a1cd5d1da229d6798f7398f160c8c72ae5e39809020947d63dc6046",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "julien.webp": {
+    "width": 457,
+    "height": 457,
+    "digest": "74d551eab08117e5bc07637508467e6aa57b2fc6124770aad06e9158b6dc4a5e",
+    "widths": [
+      360
+    ]
+  },
+  "kitchen.webp": {
+    "width": 1250,
+    "height": 1229,
+    "digest": "3719bcabeab2a7e5951a16570238fc113c79eb06150d63540d3454973c9145d6",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "lauren.webp": {
+    "width": 769,
+    "height": 1024,
+    "digest": "c0a1bf7f13d0ba20f37f94ffc2c448197c7db5d1a9b56580401956aafd9128ef",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "nave.webp": {
+    "width": 1950,
+    "height": 1463,
+    "digest": "49c3421e5a25f3fad5ff5240eff3a88dbbe2124c8ce74f281b2a43bf3cb977c5",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "neighbors.webp": {
+    "width": 1250,
+    "height": 1250,
+    "digest": "24500dc19d8a144b70b2158ed994ebc3780c0ddf0ad29dee17588a2a5a020ddf",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "organ.webp": {
+    "width": 1250,
+    "height": 1238,
+    "digest": "be21e74f15dd1a1389d09843bf1939e3b026567a3cc862eef5b539a74d0615ca",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "organist.webp": {
+    "width": 1250,
+    "height": 938,
+    "digest": "5acb16380f27331399f37b1347f74a9fc99623f7e5e2041da2b7909eafda28a7",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "pipes.webp": {
+    "width": 860,
+    "height": 1208,
+    "digest": "1891d42b5c0112b12bd0246d581a4de74a979540ce19b35d674ee4cf3efef2f2",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "plans.webp": {
+    "width": 1000,
+    "height": 1000,
+    "digest": "9b1dc12310f4c2d02881da63860eae8fac1cd0ac0fbffca56b4cc0756cc80ae4",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "porch.webp": {
+    "width": 1250,
+    "height": 833,
+    "digest": "e2fe1f379336d12395543148af13e0623d9b254bd0d843d7bdb3dccd7a5e3f0e",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "rafters.webp": {
+    "width": 1250,
+    "height": 1363,
+    "digest": "2aa3f7ddfe4738c94120bdaff4dbc8942906417516f5be6f9dbe9b9585e77881",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "richardson.webp": {
+    "width": 560,
+    "height": 560,
+    "digest": "faaa532781d4077eb4921bfb4e2395c0335295048936e0c70aca3c0b0e7ba0cb",
+    "widths": [
+      360
+    ]
+  },
+  "ron.webp": {
+    "width": 560,
+    "height": 725,
+    "digest": "690165a5208507e563d17dbc88130ec0f099b4e665b0e03056cb9c158416887d",
+    "widths": [
+      360
+    ]
+  },
+  "sanborn-1896.webp": {
+    "width": 1560,
+    "height": 1300,
+    "digest": "4cdae6392ae80d2dd09b9098d8cccbff390c125872896d73c8400844b139859b",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "sanborn-1909.webp": {
+    "width": 1560,
+    "height": 1300,
+    "digest": "c475edbe60ee77a0910c2cc2ec59b943d8f898bac690d6d819fe60c62ec30ef6",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "sanctuary.webp": {
+    "width": 1950,
+    "height": 1225,
+    "digest": "4782a0f51d725a49935aeeac1f356ca3bb07447a57f70e0028e6548acf70aefb",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "school.webp": {
+    "width": 1000,
+    "height": 1000,
+    "digest": "b506e73e0104cf47175e680084d04a9b52855448e774017440ba20b11f3af942",
+    "widths": [
+      360,
+      640
+    ]
+  },
+  "second-line.webp": {
+    "width": 1570,
+    "height": 1047,
+    "digest": "d20c87dc1b83c34d9d37a362764325c3521f249f0b6d5843444a2e02cf233a51",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "singers.webp": {
+    "width": 1250,
+    "height": 938,
+    "digest": "8ec8306b7109b878175e555cbd4bfc121771ea6252c78059a9493b1e3f2964a5",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "streetcar.webp": {
+    "width": 1570,
+    "height": 1178,
+    "digest": "372e235ce0b9ffa174d8c347edaae9099e59fb548b75227f6c159d2e6160995a",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "table.webp": {
+    "width": 1250,
+    "height": 938,
+    "digest": "b4837ab18f0f2e15781e502728318624c2624794028551aee4008b2c1092cd45",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "team.webp": {
+    "width": 1250,
+    "height": 703,
+    "digest": "6e5e1b1d9292aacca02f8e274146b48bd0f8f71fc05e61b5973cfe1bdebb8705",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  },
+  "tower.webp": {
+    "width": 1950,
+    "height": 1300,
+    "digest": "bf54e53b8617c2fe43da5c6c73acaf38044e2d7c3ff4e003ebe6a376f43fbb6f",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "vows.webp": {
+    "width": 1950,
+    "height": 1300,
+    "digest": "e3eb070a7fd9f5cc34421f8f305116fe71647399ced3a185a57efa06870683ce",
+    "widths": [
+      360,
+      640,
+      960,
+      1280
+    ]
+  },
+  "window.webp": {
+    "width": 1250,
+    "height": 937,
+    "digest": "f81596dcacdd7c80f23b708150886d0297d2b958c4caac9b96d5774f0e939338",
+    "widths": [
+      360,
+      640,
+      960
+    ]
+  }
+}
