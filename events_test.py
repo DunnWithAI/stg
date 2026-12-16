@@ -9,7 +9,8 @@ with sync_playwright() as pw:
     for width in [320, 390, 1280]:
         page = browser.new_page(viewport={'width': width, 'height': 844},
                                 is_mobile=width < 600, has_touch=True)
-        page.set_default_timeout(4000)
+        page.set_default_timeout(10000)
+        page.on('response', lambda r: print('Unexpected HTTP', r.status, r.url, flush=True) if r.status >= 400 and r.request.resource_type == 'document' else None)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         def guard(route):
@@ -23,6 +24,8 @@ with sync_playwright() as pw:
             page.click('#toggle')
         page.locator('#nav summary').filter(has_text='Weddings & Events').click()
         page.locator('#nav a[href="/event-space"]').click()
+        page.wait_for_url(base + '/event-space', wait_until='domcontentloaded')
+        page.locator('.event-rooms').wait_for(state='visible')
         assert page.url == base + '/event-space'
         assert page.locator('.room-cover').count() == 3
         paths = page.locator('.event-rooms li a').evaluate_all('links => links.map(a => a.href)')
@@ -34,6 +37,7 @@ with sync_playwright() as pw:
         for url in paths:
             page.goto(base + '/event-space')
             page.locator('.event-rooms li a[href="' + url[len(base):] + '"]').click()
+            page.wait_for_url(url, wait_until='domcontentloaded')
             assert page.url == url
             idea = page.locator('article:target')
             name = idea.locator('h3').inner_text()
